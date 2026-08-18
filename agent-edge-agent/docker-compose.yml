@@ -1,0 +1,24 @@
+version: '3.8'
+services:
+  # 1. The Central Dispatcher (MQTT)
+  # This acts as the warehouse air-traffic control where tasks are auctioned
+  mqtt:
+    image: eclipse-mosquitto:latest
+    ports:
+      - "1883:1883"
+    volumes:
+      - mosquitto-data:/mosquitto/data
+    command: mosquitto -c /mosquitto-no-auth.conf
+
+  # 2. The Local AI Brain (Ollama)
+  # This runs the LLMs locally so no KION data goes to the public cloud
+  llm-server:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama-data:/root/.ollama
+
+volumes:
+  mosquitto-data:
+  ollama-data:
