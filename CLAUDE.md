@@ -1,6 +1,7 @@
 # edge-agents
 
-Open ForestHub workflow platform: the runtime **engine**, the **LLM proxy**, the
+Welcome! This file is the contributor compass for the Open ForestHub workflow
+platform: the runtime **engine**, the **LLM proxy**, the
 language-neutral **workflow contract**, and the visual **builder**. The closed
 `fh-backend` (governance, hosting, multi-tenant control plane) consumes this repo;
 it is not in here.
